@@ -106,6 +106,153 @@ You can try GLX Media Server free for 14 days with all features. After that, pla
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 What's inside
+
+### 🔗 How the GLX Media programs work together
+
+GLX Media Server is the heart of GLX Media. It reads your media folders, fetches covers, manages users and remembers where everyone stopped. The other programs simply show what is on the server.
+
+```mermaid
+flowchart LR
+    S["💠 GLX Media Server<br/>Libraries · Covers · Users · Continue watching"]
+    W["🖥️ GLX Media Windows"] <--> S
+    T["📺 GLX Media Android TV"] <--> S
+    B["🌐 Browser and iPhone web app"] <--> S
+    R["📱 GLX Remote"] -- keys --> S
+    S -- keys --> T
+    O["📺 GLX Media TV One<br/>Server runs inside the TV"]
+```
+
+| Program | Runs on | Job | Price |
+|---|---|---|---|
+| 💠 **GLX Media Server** | Windows PC, Linux server, Raspberry Pi, Proxmox container | Main program: libraries, covers, users, continue watching, conversion with ffmpeg | 14-day trial, then 2.99 euros a month or 29.99 euros a year |
+| 🖥️ **GLX Media Windows** | Windows 10 and 11 (64-bit) | Own window for the server, no browser needed | free |
+| 📺 **GLX Media Android TV** | Android TV and Google TV from Android 6 | TV app with GLX Player (VLC playback engine) | free |
+| 📺 **GLX Media TV One** | Android TV and Google TV from Android 6 | The same GLX Media Server runs built into the TV, reads USB and FritzBox NAS | 14-day trial, then 19.99 euros once |
+
+- 🔄 **One account for everything:** libraries, covers, favourites, watched episodes and continue watching are stored on the server. Start on the PC, continue on the TV. Only the view, such as tile size, is kept by each device.
+- 🔎 **Finding the server:** GLX Media Windows scans your home network for servers on port 8420, the TV app searches by itself too. Recently used servers are listed.
+- 📷 **Sign in with your phone:** TV and PC show a QR code, you confirm on the phone. "My devices" lets you sign out each device separately.
+- 🎨 **Same look everywhere:** the 12 designs and 10 icon sets you pick in your account apply in the browser, in GLX Media Windows and in the TV app.
+- 📱 **Phone as remote:** GLX Remote sends keys, text and jumps through the server to the TV app.
+- 🔑 **One licence:** only the server is paid. GLX Media Windows, GLX Media Android TV, GLX Media Smartphone and GLX Remote are free.
+- 📺 **Without a server:** GLX Media TV One brings the server part along and runs on the TV alone. If you have a GLX Media Server, use the free GLX Media Android TV app.
+
+### 📚 Library types
+
+| Type | How GLX Media reads the folders |
+|---|---|
+| 🎬 **Movies** | Every video file is a movie, e.g. `Name (Year).mkv`. Multi-part movies such as `Movie-cd1.mkv`, `Movie part2.mkv` are combined. |
+| 📺 **Shows** | `Show/Season 1/Episode.mkv` or `SxxEyy` in the file name, season folders like "Staffel", "Season", "Specials" |
+| 🎵 **Music** | `Artist/Album/Track.mp3` |
+| 🎧 **Audio plays** | `Series/Episode/Track.mp3`, also audiobooks, podcasts and children's songs |
+| ✨ **Automatic** | Detects movies, shows, music and audio plays per subfolder, ideal for mixed folders |
+
+Libraries are grouped in main folders in the side menu, nested if you like. Collection folders such as "Audio plays" can be split into one library per series. Bulk actions for several libraries: delete, move, change type, scan, delete duplicate libraries. Your files are only read, never changed.
+
+<details>
+<summary>🎞️ Supported file formats (20 video, 22 audio, 4 subtitle)</summary>
+
+| Area | Extensions |
+|---|---|
+| 🎬 **Video** | `.mkv` `.mp4` `.m4v` `.avi` `.mov` `.webm` `.ts` `.m2ts` `.mts` `.wmv` `.mpg` `.mpeg` `.m2v` `.vob` `.divx` `.flv` `.3gp` `.ogv` `.asf` `.rmvb` |
+| 🎵 **Audio** | `.mp3` `.flac` `.m4a` `.m4b` `.aac` `.ogg` `.oga` `.opus` `.wav` `.wma` `.alac` `.aiff` `.aif` `.ape` `.wv` `.mka` `.dsf` `.dff` `.mpc` `.mp2` `.spx` `.tta` |
+| 💬 **Subtitles** | Files next to the video: `.srt` `.vtt` `.ass` `.ssa` (e.g. `Movie.en.srt`), plus text subtitles inside the video file |
+
+Whatever a device cannot play itself, for example MKV with DTS audio, HEVC or AVI, the server converts with ffmpeg while playing.
+
+</details>
+
+### 🖼️ Covers and descriptions
+
+- 📁 **Picture in the folder:** `cover.jpg`, `folder.jpg`, `poster.jpg` or `filename.jpg` come first.
+- 🎬 **TMDB:** covers and descriptions for movies and shows with a free TMDB key, with a "Check" button.
+- 🍏 **iTunes and Deezer:** covers for movies, shows, music and audio plays, even without a key.
+- 🎞️ **Still from the video:** for movies without a picture.
+- ✋ **Choose yourself:** "Identify" and "Choose cover" per item, own covers for libraries, folders and main folders.
+- 📊 **Overview:** the "Covers" column shows per library how many covers come from TMDB, iTunes/Deezer, the folder, a video still, and how many are missing.
+
+### ▶️ GLX Player
+
+| Feature | Options |
+|---|---|
+| 🔊 **Audio track** | all audio tracks of the file with language and format |
+| 💬 **Subtitles** | from the file or a file next to it, or off |
+| 🖼️ **Picture format** | Original, Fill (zoom), Stretch, 16:9, 16:10, 4:3, 21:9 |
+| 📶 **Quality** | Automatic (limited on the go), Original, High (8 Mbit/s, 1080p), Medium (4 Mbit/s, 720p), Low (2 Mbit/s, 540p) |
+| 📍 **Marker** | set marker, jump to marker, delete marker |
+| 🔁 **Playback** | repeat and shuffle with one button, playlist, next episode |
+| 🎛️ **Control bar** | top or bottom, volume, full screen |
+
+- ⌨️ **Keys:** Space or OK = pause, ← back 10 seconds, → forward 30 seconds, F = full screen, Esc or Back = close.
+- 🎮 **D-pad like Kodi:** left and right to seek, up and down jump 10 minutes.
+- ⏯️ **Continue watching:** next time GLX Media asks: continue, from the marker or from the start.
+- 🎵 **Music and audio plays:** keep playing in their own player bar while you browse.
+
+### 👨‍👩‍👧 Users, devices and security
+
+- 👤 **Administrators and normal users**, each with their own profile picture and library access.
+- 🧒 **Children without a password**, if you set it up that way.
+- 📷 **QR sign-in** for TVs and PCs, "My devices" to sign out single devices.
+- 🔒 **Lock only the device:** after wrong passwords only that device is locked, not your account.
+- 🌐 **Remote access wizard:** own address, DNS, reverse proxy with HTTPS and a check button. Without it, only at home or via VPN.
+
+### 📱 GLX Remote: a remote you lay out yourself
+
+Open the remote in your phone's browser (for example in GLX Browser, Chrome, Edge, Firefox or Safari), add it to the iPhone home screen as a web app, or use the GLX Remote app for Android. You lay out pages and buttons yourself; editing only works with a double tap.
+
+<details>
+<summary>11 button types</summary>
+
+| Button type | What it does |
+|---|---|
+| Key | send a remote key |
+| Jump to | jump straight into a library |
+| Send text | send text to the TV |
+| Open remote page | go to another page of the remote |
+| D-pad | round D-pad with OK |
+| Touchpad | swipe like on a laptop |
+| Keyboard field | input field on the remote |
+| Open phone keyboard | bring up the phone keyboard |
+| Box | frame around several buttons |
+| Harmony Hub | start an activity or device of a Logitech Harmony Hub at home, no internet and no Logitech account needed |
+| Nothing | empty space |
+
+</details>
+
+### 🎨 Designs and icon sets
+
+| 12 designs | 10 icon sets |
+|---|---|
+| GLX Neon · Dark · Light · OLED · Ocean · Forest · Sunset · Ruby · Sand · Lavender · Silver Shell · Contrast | GLX Glass · Fluent 3D · Fluent Flat · Flat Color · Material · Phosphor Duo · Tabler Line · Neon · Metal · Colourful |
+
+Drop-down lists, checkboxes, sliders and number fields follow every design. View per library and user: folders or all, tiles or list, cover size, picture shape, spacing, sorting (title A–Z, newest first, year), plus favourites and an A–Z bar.
+
+### ⚙️ Settings at a glance
+
+📊 Dashboard (current playback, tasks, log) · 🎨 Design & icons · 🗂 View · 📺 TV & covers (size on the TV 60 to 120 %, margin, cover size) · ✨ Screensaver (in the TV app) · 📱 Remote · 📁 Libraries · 👤 Accounts · ⚙ General (TMDB key, data fetched from the internet) · 🌐 Remote access · ☁️ GLX Cloud · 🔑 Licence & update · ❓ Help
+
+### 🛠️ Setup and operation
+
+| Way | How |
+|---|---|
+| 🪟 **This Windows PC** | start with sign-in or as a Windows service |
+| 🐧 **Linux via SSH** | Raspberry Pi, vServer, Debian or Ubuntu |
+| 🧱 **Proxmox** | the wizard creates a new container itself |
+| 🧰 **Without the wizard** | `start-windows.cmd` or `sudo sh install-linux.sh [--port 8420]` |
+
+- 📦 The setup wizard downloads Node.js and ffmpeg itself, finds media folders and network drives, and updates an existing installation without losing users and libraries.
+- 🌐 Reachable in the browser at `http://<computer>:8420` (port can be changed), for example in GLX Browser, Chrome, Edge, Firefox or Safari.
+- 👀 Folder watching picks up new files by itself.
+- ⬇️ Daily update check, install with one click or automatically while nothing is playing.
+- ☁️ **GLX Cloud:** Media can be installed as a module in GLX Cloud and linked with a pairing code. Design and icons then come from the cloud.
+- 🔑 **Licence:** without internet a valid licence keeps working for 14 days. If the licence server is briefly unavailable, the licence stays valid.
+- 🌍 **Languages:** German and English. Built-in help with 12 chapters.
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Requirements
 
 - Linux server, Proxmox LXC container, Raspberry Pi or Windows PC
