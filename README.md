@@ -126,6 +126,21 @@ For support: **info@glx-tools.de**
 
 ---
 
+<!-- glx-family:start -->
+## 🧭 The GLX program family
+
+GLX Media Server belongs to these GLX program groups:
+
+**GLX Media** · [show group](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-media&type=repositories)
+- [GLX Media Windows](https://github.com/Dreamdancer100/GLX-Media-Windows) – Windows client for GLX Media Server
+- [GLX Media Android TV](https://github.com/Dreamdancer100/GLX-Media-Android-TV) – Android TV / Google TV app for GLX Media Server
+- [GLX Media TV One](https://github.com/Dreamdancer100/GLX-Media-TV-One) – standalone media library for Android TV, no server needed
+
+🔎 [All GLX programs on GitHub](https://github.com/search?q=user%3ADreamdancer100+topic%3Aglx-tools&type=repositories)
+<!-- glx-family:end -->
+
+---
+
 ## 📄 License
 
 Copyright © 2026 GLX Tools – Gordon Lehmann. All rights reserved.  
